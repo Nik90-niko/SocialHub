@@ -3,298 +3,319 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SocialHub | All Social Media in One Place</title>
+<title>Zetu</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,Helvetica,sans-serif;
 }
 
-body {
-    background: #0b1020;
-    color: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
+body{
+  background:#e9edf3;
+  color:#111827;
+  padding-bottom:75px;
 }
 
-header {
-    background: #121a2e;
-    border-bottom: 1px solid #26334d;
-    padding: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+header{
+  background:#00652f;
+  color:white;
+  padding:12px 16px 15px;
+  position:sticky;
+  top:0;
+  z-index:100;
 }
 
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-    color: #60a5fa;
+.status{
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+  padding:5px 3px 12px;
 }
 
-.logo span {
-    color: white;
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
 
-.header-button {
-    background: #2563eb;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 10px;
-    cursor: pointer;
+.logo{
+  font-size:36px;
+  font-weight:bold;
 }
 
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 18px;
+.top-icons{
+  display:flex;
+  gap:22px;
+  align-items:center;
 }
 
-.hero {
-    background: linear-gradient(135deg,#2563eb,#7c3aed,#9333ea);
-    padding: 28px;
-    border-radius: 20px;
-    margin-bottom: 22px;
+.top-icons span{
+  font-size:27px;
+  cursor:pointer;
 }
 
-.hero h1 {
-    font-size: 28px;
-    margin-bottom: 12px;
+.badge{
+  background:red;
+  color:white;
+  border-radius:50%;
+  font-size:12px;
+  padding:3px 6px;
+  position:absolute;
+  top:-5px;
+  right:-8px;
 }
 
-.hero p {
-    color: #e5e7eb;
-    line-height: 1.6;
+.icon-wrap{
+  position:relative;
 }
 
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 12px;
-    margin: 20px 0;
+.composer{
+  background:white;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
-.stat {
-    background: #151e34;
-    border: 1px solid #283650;
-    padding: 16px;
-    border-radius: 14px;
-    text-align: center;
+.avatar{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  object-fit:cover;
 }
 
-.stat h2 {
-    color: #60a5fa;
-    font-size: 23px;
+.mind{
+  flex:1;
+  background:#f0f2f5;
+  border:1px solid #ddd;
+  padding:14px 18px;
+  border-radius:30px;
+  font-size:16px;
+  color:#4b5563;
+  cursor:pointer;
 }
 
-.stat p {
-    color: #9ca3af;
-    font-size: 12px;
-    margin-top: 5px;
+.camera{
+  font-size:25px;
+  cursor:pointer;
 }
 
-.search-box {
-    margin: 20px 0;
+.stories{
+  background:white;
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  padding:12px;
 }
 
-.search-box input {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid #283650;
-    background: #151e34;
-    color: white;
-    border-radius: 12px;
-    font-size: 16px;
-    outline: none;
+.story{
+  flex-shrink:0;
+  width:95px;
+  text-align:center;
 }
 
-.section-title {
-    margin: 25px 0 15px;
-    font-size: 21px;
+.story-image{
+  width:88px;
+  height:100px;
+  border-radius:20px;
+  object-fit:cover;
+  position:relative;
 }
 
-.platform-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 14px;
+.story-circle{
+  width:88px;
+  height:88px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #1877f2;
+  padding:2px;
 }
 
-.platform-card {
-    background: #151e34;
-    border: 1px solid #283650;
-    padding: 20px 12px;
-    border-radius: 16px;
-    text-align: center;
-    cursor: pointer;
-    transition: 0.2s;
+.story-name{
+  margin-top:5px;
+  font-size:14px;
+  font-weight:600;
 }
 
-.platform-card:hover {
-    border-color: #3b82f6;
-    transform: translateY(-3px);
-    background: #1c2944;
+.add-story{
+  background:linear-gradient(#79b8e9,#174c32);
+  height:100px;
+  border-radius:20px;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-weight:bold;
 }
 
-.platform-icon {
-    height: 55px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 12px;
+.plus{
+  font-size:40px;
+  background:#1877f2;
+  border:3px solid white;
+  border-radius:50%;
+  width:55px;
+  height:55px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
-.platform-icon img {
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
+.post{
+  background:white;
+  margin-top:10px;
+  border-radius:16px;
+  overflow:hidden;
 }
 
-.platform-card h3 {
-    margin-bottom: 7px;
-    font-size: 16px;
+.post-header{
+  display:flex;
+  align-items:center;
+  padding:14px;
+  gap:10px;
 }
 
-.platform-card p {
-    color: #9ca3af;
-    font-size: 12px;
+.post-avatar{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  object-fit:cover;
 }
 
-.platform-card button {
-    margin-top: 12px;
-    width: 100%;
-    padding: 10px;
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-weight: bold;
-    cursor: pointer;
+.post-info{
+  flex:1;
 }
 
-.post-box {
-    margin-top: 30px;
-    background: #151e34;
-    border: 1px solid #283650;
-    padding: 20px;
-    border-radius: 18px;
+.post-name{
+  font-weight:bold;
+  font-size:17px;
 }
 
-.post-box h2 {
-    margin-bottom: 15px;
+.verified{
+  color:#1877f2;
 }
 
-textarea {
-    width: 100%;
-    min-height: 130px;
-    background: #0b1020;
-    color: white;
-    border: 1px solid #283650;
-    padding: 15px;
-    border-radius: 12px;
-    font-size: 16px;
-    resize: vertical;
-    outline: none;
+.post-time{
+  font-size:13px;
+  color:#6b7280;
+  margin-top:3px;
 }
 
-.selection-grid {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 9px;
-    margin: 15px 0;
+.more{
+  font-size:22px;
+  cursor:pointer;
 }
 
-.selection {
-    background: #202b45;
-    padding: 12px;
-    border-radius: 9px;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+.post-text{
+  padding:0 14px 12px;
+  font-size:17px;
+  line-height:1.4;
 }
 
-.selection input {
-    width: 17px;
-    height: 17px;
+.post-image{
+  width:100%;
+  max-height:340px;
+  object-fit:cover;
+  display:block;
 }
 
-.selection img {
-    width: 20px;
-    height: 20px;
-    object-fit: contain;
+.reactions{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 14px;
+  font-size:14px;
+  color:#374151;
+  border-bottom:1px solid #eee;
 }
 
-.action-button {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 11px;
-    margin-top: 10px;
-    background: #2563eb;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+.reaction-icons{
+  font-size:17px;
 }
 
-.action-button:hover {
-    background: #1d4ed8;
+.actions{
+  display:flex;
+  justify-content:space-around;
+  padding:10px 5px;
 }
 
-.secondary-button {
-    background: #374151;
+.action{
+  display:flex;
+  gap:6px;
+  align-items:center;
+  font-size:14px;
+  color:#444;
+  cursor:pointer;
+  padding:8px;
 }
 
-.secondary-button:hover {
-    background: #4b5563;
+.action:active{
+  color:#1877f2;
 }
 
-.message {
-    margin-top: 14px;
-    font-size: 14px;
-    color: #86efac;
-    line-height: 1.6;
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  padding:9px 2px 7px;
+  border-top:1px solid #ddd;
+  z-index:200;
 }
 
-.empty {
-    text-align: center;
-    color: #9ca3af;
-    padding: 30px;
-    display: none;
+.nav-item{
+  text-align:center;
+  font-size:12px;
+  color:#111827;
+  cursor:pointer;
+  flex:1;
 }
 
-footer {
-    text-align: center;
-    padding: 30px 15px;
-    color: #9ca3af;
-    font-size: 13px;
+.nav-icon{
+  font-size:24px;
+  display:block;
+  margin-bottom:3px;
 }
 
-@media(max-width:600px) {
-    .platform-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
+.nav-item.active{
+  color:#087b35;
+  font-weight:bold;
+}
 
-    .hero h1 {
-        font-size: 23px;
-    }
+.notification{
+  position:relative;
+}
 
-    .stats {
-        grid-template-columns: repeat(3,1fr);
-    }
+.notification .badge{
+  top:-8px;
+  right:-8px;
+}
 
-    .stat h2 {
-        font-size: 19px;
-    }
+input[type=file]{
+  display:none;
+}
 
-    .container {
-        padding: 12px;
-    }
+@media(min-width:600px){
+  body{
+    max-width:500px;
+    margin:auto;
+    box-shadow:0 0 15px #ccc;
+  }
+
+  header{
+    position:relative;
+  }
+
+  .bottom-nav{
+    max-width:500px;
+    margin:auto;
+  }
 }
 </style>
 </head>
@@ -302,429 +323,309 @@ footer {
 <body>
 
 <header>
-    <div class="logo">Social<span>Hub</span></div>
-    <button class="header-button" onclick="scrollToPlatforms()">Platforms</button>
+  <div class="status">
+    <span>9:41</span>
+    <span>▴ ▾ ▰</span>
+  </div>
+
+  <div class="topbar">
+    <div class="logo">Zetu</div>
+
+    <div class="top-icons">
+      <span onclick="alert('Search Zetu')">⌕</span>
+
+      <span class="icon-wrap" onclick="alert('Messages')">
+        💬
+        <span class="badge">3</span>
+      </span>
+    </div>
+  </div>
 </header>
 
-<div class="container">
+<!-- What's on your mind -->
+<div class="composer">
+  <img class="avatar"
+       src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200"
+       alt="Profile">
 
-<section class="hero">
-    <h1>Welcome to SocialHub 🚀</h1>
-    <p>Your social media world, connected in one place.</p>
-    <p>Access your favorite platforms, prepare posts and share content easily.</p>
-</section>
+  <div class="mind" onclick="createPost()">
+    What's on your mind?
+  </div>
 
-<section class="stats">
-    <div class="stat">
-        <h2>12</h2>
-        <p>Platforms</p>
+  <span class="camera" onclick="uploadPhoto()">📷</span>
+</div>
+
+<!-- Stories -->
+<div class="stories">
+
+  <div class="story" onclick="uploadStory()">
+    <div class="add-story">
+      <div class="plus">+</div>
+      Add Story
+    </div>
+  </div>
+
+  <div class="story">
+    <img class="story-circle"
+         src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200">
+    <div class="story-name">Mary</div>
+  </div>
+
+  <div class="story">
+    <img class="story-circle"
+         src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200">
+    <div class="story-name">John</div>
+  </div>
+
+  <div class="story">
+    <img class="story-circle"
+         src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200">
+    <div class="story-name">Amina</div>
+  </div>
+
+  <div class="story">
+    <img class="story-circle"
+         src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=200">
+    <div class="story-name">David</div>
+  </div>
+
+</div>
+
+<!-- POST 1 -->
+<div class="post">
+
+  <div class="post-header">
+    <img class="post-avatar"
+         src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=200">
+
+    <div class="post-info">
+      <div class="post-name">Tech World <span class="verified">✔</span></div>
+      <div class="post-time">2h · 🌍</div>
     </div>
 
-    <div class="stat">
-        <h2>1</h2>
-        <p>Dashboard</p>
+    <div class="more">•••</div>
+  </div>
+
+  <div class="post-text">
+    Technology is changing our lives faster than ever. 🚀
+  </div>
+
+  <img class="post-image"
+       src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000">
+
+  <div class="reactions">
+    <span class="reaction-icons">👍 ❤️ <span>1.2K</span></span>
+    <span>💬 124</span>
+    <span>↗ 68</span>
+  </div>
+
+  <div class="actions">
+    <div class="action" onclick="like(this)">👍 Like</div>
+    <div class="action" onclick="comment()">💬 Comment</div>
+    <div class="action" onclick="share()">↗ Share</div>
+  </div>
+</div>
+
+<!-- POST 2 -->
+<div class="post">
+
+  <div class="post-header">
+    <img class="post-avatar"
+         src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200">
+
+    <div class="post-info">
+      <div class="post-name">Travel Kenya <span class="verified">✔</span></div>
+      <div class="post-time">4h · 🌍</div>
     </div>
 
-    <div class="stat">
-        <h2>∞</h2>
-        <p>Possibilities</p>
+    <div class="more">•••</div>
+  </div>
+
+  <div class="post-text">
+    Explore the beauty of Kenya! ❤️
+  </div>
+
+  <img class="post-image"
+       src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1000">
+
+  <div class="reactions">
+    <span>👍 ❤️ 987</span>
+    <span>💬 98</span>
+    <span>↗ 42</span>
+  </div>
+
+  <div class="actions">
+    <div class="action" onclick="like(this)">👍 Like</div>
+    <div class="action" onclick="comment()">💬 Comment</div>
+    <div class="action" onclick="share()">↗ Share</div>
+  </div>
+</div>
+
+<!-- POST 3 -->
+<div class="post">
+
+  <div class="post-header">
+    <img class="post-avatar"
+         src="https://images.unsplash.com/photo- chef-placeholder">
+
+    <div class="post-info">
+      <div class="post-name">Food Lovers <span class="verified">✔</span></div>
+      <div class="post-time">5h · 🌍</div>
     </div>
-</section>
 
-<div class="search-box">
-    <input
-        type="search"
-        id="searchInput"
-        placeholder="🔍 Search social platforms..."
-        oninput="searchPlatforms()">
-</div>
+    <div class="more">•••</div>
+  </div>
 
-<h2 class="section-title" id="platformHeading">🌐 Social Platforms</h2>
+  <div class="post-text">
+    Delicious meal! 😍
+  </div>
 
-<div class="platform-grid" id="platformGrid">
+  <img class="post-image"
+       src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1000">
 
-<!-- FACEBOOK -->
-<div class="platform-card" data-name="facebook" onclick="openPlatform('facebook')">
-<div class="platform-icon">
-<img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook">
-</div>
-<h3>Facebook</h3>
-<p>Friends, pages and posts</p>
-<button>Open Facebook</button>
-</div>
+  <div class="reactions">
+    <span>👍 ❤️ 2.4K</span>
+    <span>💬 213</span>
+    <span>↗ 89</span>
+  </div>
 
-<!-- INSTAGRAM -->
-<div class="platform-card" data-name="instagram" onclick="openPlatform('instagram')">
-<div class="platform-icon">
-<img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram">
-</div>
-<h3>Instagram</h3>
-<p>Photos, stories and reels</p>
-<button>Open Instagram</button>
+  <div class="actions">
+    <div class="action" onclick="like(this)">👍 Like</div>
+    <div class="action" onclick="comment()">💬 Comment</div>
+    <div class="action" onclick="share()">↗ Share</div>
+  </div>
 </div>
 
-<!-- TIKTOK -->
-<div class="platform-card" data-name="tiktok" onclick="openPlatform('tiktok')">
-<div class="platform-icon">
-<img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="TikTok">
-</div>
-<h3>TikTok</h3>
-<p>Videos and trends</p>
-<button>Open TikTok</button>
-</div>
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
 
-<!-- YOUTUBE -->
-<div class="platform-card" data-name="youtube" onclick="openPlatform('youtube')">
-<div class="platform-icon">
-<img src="https://cdn.simpleicons.org/youtube/FF0000" alt="YouTube">
-</div>
-<h3>YouTube</h3>
-<p>Videos and channels</p>
-<button>Open YouTube</button>
-</div>
+  <div class="nav-item active" onclick="navigate(this,'Home')">
+    <span class="nav-icon">⌂</span>
+    Home
+  </div>
 
-<!-- WHATSAPP -->
-<div class="platform-card" data-name="whatsapp" onclick="openPlatform('whatsapp')">
-<div class="platform-icon">
-<img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
-</div>
-<h3>WhatsApp</h3>
-<p>Messages and communities</p>
-<button>Open WhatsApp</button>
-</div>
+  <div class="nav-item" onclick="navigate(this,'Friends')">
+    <span class="nav-icon">♧</span>
+    Friends
+  </div>
 
-<!-- MESSENGER -->
-<div class="platform-card" data-name="messenger" onclick="openPlatform('messenger')">
-<div class="platform-icon">
-<img src="https://cdn.simpleicons.org/messenger/0084FF" alt="Messenger">
-</div>
-<h3>Messenger</h3>
-<p>Chat and messages</p>
-<button>Open Messenger</button>
-</div>
+  <div class="nav-item" onclick="navigate(this,'Watch')">
+    <span class="nav-icon">▷</span>
+    Watch
+  </div>
 
-<!-- TELEGRAM -->
-<div class="platform-card" data-name="telegram" onclick="openPlatform('telegram')">
-<div class="platform-icon">
-<img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram">
-</div>
-<h3>Telegram</h3>
-<p>Messages and channels</p>
-<button>Open Telegram</button>
-</div>
+  <div class="nav-item notification" onclick="navigate(this,'Notifications')">
+    <span class="nav-icon">♧<span class="badge">5</span></span>
+    Notifications
+  </div>
 
-<!-- X -->
-<div class="platform-card" data-name="x twitter" onclick="openPlatform('x')">
-<div class="platform-icon">
-<img src="https://cdn.simpleicons.org/x/FFFFFF" alt="X">
-</div>
-<h3>X</h3>
-<p>News and conversations</p>
-<button>Open X</button>
-</div>
-
-<!-- LINKEDIN -->
-<div class="platform-card" data-name="linkedin" onclick="openPlatform('linkedin')">
-<div class="platform-icon">
-<img src="https://cdn.simpleicons.org/linkedin/0A66C2" alt="LinkedIn">
-</div>
-<h3>LinkedIn</h3>
-<p>Professional networking</p>
-<button>Open LinkedIn</button>
-</div>
-
-<!-- PINTEREST -->
-<div class="platform-card" data-name="pinterest" onclick="openPlatform('pinterest')">
-<div class="platform-icon">
-<img src="https://cdn.simpleicons.org/pinterest/BD081C" alt="Pinterest">
-</div>
-<h3>Pinterest</h3>
-<p>Ideas and inspiration</p>
-<button>Open Pinterest</button>
-</div>
-
-<!-- SNAPCHAT -->
-<div class="platform-card" data-name="snapchat" onclick="openPlatform('snapchat')">
-<div class="platform-icon">
-<img src="https://cdn.simpleicons.org/snapchat/FFFC00" alt="Snapchat">
-</div>
-<h3>Snapchat</h3>
-<p>Snaps and stories</p>
-<button>Open Snapchat</button>
-</div>
-
-<!-- THREADS -->
-<div class="platform-card" data-name="threads" onclick="openPlatform('threads')">
-<div class="platform-icon">
-<img src="https://cdn.simpleicons.org/threads/FFFFFF" alt="Threads">
-</div>
-<h3>Threads</h3>
-<p>Conversations and posts</p>
-<button>Open Threads</button>
-</div>
+  <div class="nav-item" onclick="navigate(this,'Menu')">
+    <span class="nav-icon">☰</span>
+    Menu
+  </div>
 
 </div>
 
-<div class="empty" id="emptyMessage">
-No platforms found.
-</div>
-
-<!-- CREATE POST -->
-
-<section class="post-box">
-
-<h2>📝 Create Your Post</h2>
-
-<textarea id="postText" placeholder="What would you like to share across your social media?"></textarea>
-
-<h3 style="margin-top:20px;">Select platforms</h3>
-
-<div class="selection-grid">
-
-<label class="selection">
-<input type="checkbox" value="facebook">
-<img src="https://cdn.simpleicons.org/facebook/0866FF"> Facebook
-</label>
-
-<label class="selection">
-<input type="checkbox" value="instagram">
-<img src="https://cdn.simpleicons.org/instagram/E4405F"> Instagram
-</label>
-
-<label class="selection">
-<input type="checkbox" value="tiktok">
-<img src="https://cdn.simpleicons.org/tiktok/FFFFFF"> TikTok
-</label>
-
-<label class="selection">
-<input type="checkbox" value="youtube">
-<img src="https://cdn.simpleicons.org/youtube/FF0000"> YouTube
-</label>
-
-<label class="selection">
-<input type="checkbox" value="whatsapp">
-<img src="https://cdn.simpleicons.org/whatsapp/25D366"> WhatsApp
-</label>
-
-<label class="selection">
-<input type="checkbox" value="messenger">
-<img src="https://cdn.simpleicons.org/messenger/0084FF"> Messenger
-</label>
-
-<label class="selection">
-<input type="checkbox" value="telegram">
-<img src="https://cdn.simpleicons.org/telegram/26A5E4"> Telegram
-</label>
-
-<label class="selection">
-<input type="checkbox" value="x">
-<img src="https://cdn.simpleicons.org/x/FFFFFF"> X
-</label>
-
-<label class="selection">
-<input type="checkbox" value="linkedin">
-<img src="https://cdn.simpleicons.org/linkedin/0A66C2"> LinkedIn
-</label>
-
-<label class="selection">
-<input type="checkbox" value="pinterest">
-<img src="https://cdn.simpleicons.org/pinterest/BD081C"> Pinterest
-</label>
-
-<label class="selection">
-<input type="checkbox" value="snapchat">
-<img src="https://cdn.simpleicons.org/snapchat/FFFC00"> Snapchat
-</label>
-
-<label class="selection">
-<input type="checkbox" value="threads">
-<img src="https://cdn.simpleicons.org/threads/FFFFFF"> Threads
-</label>
-
-</div>
-
-<button class="action-button" onclick="copyPost()">
-📋 Copy Post
-</button>
-
-<button class="action-button" onclick="sharePost()">
-📤 Share Post
-</button>
-
-<button class="action-button secondary-button" onclick="openSelected()">
-🌐 Open Selected Platforms
-</button>
-
-<div class="message" id="message"></div>
-
-</section>
-
-</div>
-
-<footer>
-SocialHub © 2026 | All Your Social Media in One Place
-</footer>
+<!-- Upload inputs -->
+<input type="file" id="photoInput" accept="image/*">
+<input type="file" id="storyInput" accept="image/*">
 
 <script>
 
-const platforms = {
-facebook: "https://www.facebook.com/",
-instagram: "https://www.instagram.com/",
-tiktok: "https://www.tiktok.com/",
-youtube: "https://www.youtube.com/",
-whatsapp: "https://www.whatsapp.com/",
-messenger: "https://www.messenger.com/",
-telegram: "https://web.telegram.org/",
-x: "https://x.com/",
-linkedin: "https://www.linkedin.com/",
-pinterest: "https://www.pinterest.com/",
-snapchat: "https://www.snapchat.com/",
-threads: "https://www.threads.net/"
+function createPost(){
+  let text = prompt("What's on your mind?");
+  if(!text) return;
+
+  let post = document.createElement("div");
+  post.className = "post";
+
+  post.innerHTML = `
+    <div class="post-header">
+      <img class="post-avatar"
+      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200">
+
+      <div class="post-info">
+        <div class="post-name">You</div>
+        <div class="post-time">Just now · 🌍</div>
+      </div>
+    </div>
+
+    <div class="post-text">${escapeHTML(text)}</div>
+
+    <div class="reactions">
+      <span>👍 0</span>
+      <span>💬 0</span>
+      <span>↗ 0</span>
+    </div>
+
+    <div class="actions">
+      <div class="action" onclick="like(this)">👍 Like</div>
+      <div class="action" onclick="comment()">💬 Comment</div>
+      <div class="action" onclick="share()">↗ Share</div>
+    </div>
+  `;
+
+  document.querySelector(".composer").after(post);
+}
+
+function escapeHTML(text){
+  const div=document.createElement("div");
+  div.textContent=text;
+  return div.innerHTML;
+}
+
+function uploadPhoto(){
+  document.getElementById("photoInput").click();
+}
+
+function uploadStory(){
+  document.getElementById("storyInput").click();
+}
+
+document.getElementById("photoInput").onchange=function(e){
+  if(!e.target.files[0]) return;
+  alert("Photo selected: "+e.target.files[0].name);
 };
 
-function openPlatform(name) {
-    window.open(platforms[name], "_blank");
+document.getElementById("storyInput").onchange=function(e){
+  if(!e.target.files[0]) return;
+  alert("Story selected: "+e.target.files[0].name);
+};
+
+function like(element){
+  element.innerHTML="❤️ Liked";
+  element.style.color="#1877f2";
 }
 
-function scrollToPlatforms() {
-    document.getElementById("platformHeading")
-    .scrollIntoView({behavior:"smooth"});
+function comment(){
+  let text=prompt("Write a comment:");
+  if(text) alert("Comment added: "+text);
 }
 
-function searchPlatforms() {
-
-    const search = document.getElementById("searchInput")
-    .value.toLowerCase();
-
-    const cards = document.querySelectorAll(".platform-card");
-
-    let visible = 0;
-
-    cards.forEach(card => {
-
-        if(card.dataset.name.toLowerCase().includes(search)) {
-            card.style.display = "";
-            visible++;
-        } else {
-            card.style.display = "none";
-        }
-
+function share(){
+  if(navigator.share){
+    navigator.share({
+      title:"Zetu",
+      text:"Check out this post on Zetu!"
     });
-
-    document.getElementById("emptyMessage").style.display =
-    visible === 0 ? "block" : "none";
+  }else{
+    alert("Post shared!");
+  }
 }
 
-function getPost() {
-    return document.getElementById("postText").value.trim();
-}
+function navigate(element,page){
+  document.querySelectorAll(".nav-item").forEach(item=>{
+    item.classList.remove("active");
+  });
 
-function showMessage(text) {
-    document.getElementById("message").innerText = text;
-}
+  element.classList.add("active");
 
-function copyPost() {
-
-    const text = getPost();
-
-    if(!text) {
-        showMessage("Please write your post first.");
-        return;
-    }
-
-    if(navigator.clipboard && window.isSecureContext) {
-
-        navigator.clipboard.writeText(text)
-        .then(() => {
-            showMessage("✅ Your post has been copied. Paste it on your social platforms.");
-        })
-        .catch(() => fallbackCopy(text));
-
-    } else {
-        fallbackCopy(text);
-    }
-}
-
-function fallbackCopy(text) {
-
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-
-    document.body.appendChild(textarea);
-    textarea.focus();
-    textarea.select();
-
-    try {
-        document.execCommand("copy");
-        showMessage("✅ Post copied! You can now paste it.");
-    } catch(error) {
-        showMessage("Please manually select and copy your post.");
-    }
-
-    document.body.removeChild(textarea);
-}
-
-async function sharePost() {
-
-    const text = getPost();
-
-    if(!text) {
-        showMessage("Please write something before sharing.");
-        return;
-    }
-
-    if(navigator.share) {
-
-        try {
-            await navigator.share({
-                title: "SocialHub Post",
-                text: text
-            });
-
-            showMessage("Share menu opened.");
-
-        } catch(error) {
-            showMessage("Sharing cancelled.");
-        }
-
-    } else {
-        copyPost();
-    }
-}
-
-function openSelected() {
-
-    const selected = document.querySelectorAll(
-        ".selection input:checked"
-    );
-
-    const text = getPost();
-
-    if(selected.length === 0) {
-        showMessage("Please select at least one platform.");
-        return;
-    }
-
-    if(text) {
-        copyPost();
-    }
-
-    selected.forEach((checkbox,index) => {
-
-        setTimeout(() => {
-            window.open(platforms[checkbox.value], "_blank");
-        }, index * 700);
-
-    });
-
-    showMessage(
-        "Selected platforms are opening. Your post is copied—paste it into each platform."
-    );
+  if(page!=="Home"){
+    alert(page+" section selected");
+  }
 }
 
 </script>
 
 </body>
-</html>
+    </html>
